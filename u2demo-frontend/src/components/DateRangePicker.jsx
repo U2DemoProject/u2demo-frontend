@@ -15,14 +15,14 @@ const PillInput = forwardRef(function PillInput({ startDate, endDate, onClick },
       type="button"
       ref={ref}
       onClick={onClick}
-      className="cursor-pointer rounded-md bg-[#1f1b2e] px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#3a3352] active:bg-[#161320]"
+      className="cursor-pointer rounded-md bg-brand-gray-dark px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#464646] active:bg-[#1b1b1b]"
     >
       {formatDate(startDate)} to {formatDate(endDate)}
     </button>
   )
 })
 
-export default function DateRangePicker({ startDate, endDate, onChange }) {
+export default function DateRangePicker({ startDate, endDate, onChange, includeDates }) {
   const [isOpen, setIsOpen] = useState(false)
 
   function handleChange(update) {
@@ -41,6 +41,7 @@ export default function DateRangePicker({ startDate, endDate, onChange }) {
       startDate={startDate}
       endDate={endDate}
       onChange={handleChange}
+      includeDates={includeDates}
       customInput={<PillInput startDate={startDate} endDate={endDate} />}
     />
   )

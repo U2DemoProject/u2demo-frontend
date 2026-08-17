@@ -7,11 +7,26 @@
 
 @theme {
   --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* U2DEMO official color palette */
+  --color-brand-purple-light: #8159a4;
+  --color-brand-purple-medium: #5a418f;
+  --color-brand-purple-dark: #5d5597;
+  --color-brand-blue-medium: #4b8cc6;
+  --color-brand-blue-dark: #305d91;
+
+  --color-brand-gray-dark: #262626;
+  --color-brand-gray-medium: #5c5c5c;
+  --color-brand-gray-light: #ececec;
+  --color-brand-gray-lighter: #f0f0f0;
+  --color-brand-gray-border: #eaeaea;
+
+  --color-brand-page-bg: #f8f9fe;
 }
 
 html {
   scrollbar-width: thin;
-  scrollbar-color: #7d5aa5 transparent;
+  scrollbar-color: #8159a4 transparent;
 }
 
 html::-webkit-scrollbar {
@@ -19,7 +34,7 @@ html::-webkit-scrollbar {
 }
 
 html::-webkit-scrollbar-thumb {
-  background: #7d5aa5;
+  background: #8159a4;
   border-radius: 9999px;
 }
 
@@ -29,7 +44,7 @@ html::-webkit-scrollbar-track {
 
 .app-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #7d5aa5 transparent;
+  scrollbar-color: #8159a4 transparent;
 }
 
 .app-scroll::-webkit-scrollbar {
@@ -37,12 +52,12 @@ html::-webkit-scrollbar-track {
 }
 
 .app-scroll::-webkit-scrollbar-thumb {
-  background: #7d5aa5;
+  background: #8159a4;
   border-radius: 9999px;
 }
 
 .app-scroll::-webkit-scrollbar-thumb:hover {
-  background: #5b2d86;
+  background: #5a418f;
 }
 
 .app-scroll::-webkit-scrollbar-track {
@@ -50,18 +65,40 @@ html::-webkit-scrollbar-track {
 }
 
 .react-datepicker__header {
-  background-color: #f4f3fb;
+  background-color: #f0f0f0;
 }
 
 .react-datepicker__day--selected,
 .react-datepicker__day--in-selecting-range,
 .react-datepicker__day--in-range,
 .react-datepicker__day--keyboard-selected {
-  background-color: #7d5aa5 !important;
+  background-color: #8159a4 !important;
   color: #ffffff !important;
 }
 
 .react-datepicker__day--range-start,
 .react-datepicker__day--range-end {
-  background-color: #5b2d86 !important;
+  background-color: #5a418f !important;
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }

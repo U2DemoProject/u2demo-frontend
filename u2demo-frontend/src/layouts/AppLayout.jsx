@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useRef, useState } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import logoUrl from '../assets/logo.svg'
 import {
   CloseIcon,
   DocumentIcon,
   GridIcon,
-  KeyIcon,
   MenuIcon,
   TrendUpIcon,
   UserIcon,
@@ -16,6 +16,8 @@ const navItems = [
   { to: '/invoices', label: 'Invoices', icon: DocumentIcon },
   { to: '/profile', label: 'Profile', icon: UserIcon },
 ]
+
+const navOrder = navItems.map((item) => item.to)
 
 function PromoIllustration() {
   return (
@@ -61,14 +63,22 @@ function PromoIllustration() {
 
 export default function AppLayout() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [isNavOpen, setIsNavOpen] = useState(false)
 
   function closeNav() {
     setIsNavOpen(false)
   }
 
+  const prevPathRef = useRef(location.pathname)
+  const prevPath = prevPathRef.current
+  prevPathRef.current = location.pathname
+  const prevIndex = navOrder.indexOf(prevPath)
+  const nextIndex = navOrder.indexOf(location.pathname)
+  const slideDirection = nextIndex >= prevIndex ? 'right' : 'left'
+
   return (
-    <div className="flex h-screen bg-[#f4f4fa]">
+    <div className="flex h-screen bg-brand-page-bg">
       {isNavOpen && (
         <div
           className="fixed inset-0 z-30 bg-black/30 md:hidden"
@@ -82,43 +92,35 @@ export default function AppLayout() {
           isNavOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex items-center justify-between px-5 py-6">
-          <div className="flex items-center gap-2.5">
-            <span
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-              style={{ background: 'linear-gradient(135deg, #e0a9c9, #7d5aa5)' }}
-            >
-              <KeyIcon className="h-4.5 w-4.5 text-white" />
-            </span>
-            <span className="text-lg font-extrabold tracking-tight text-[#5b2d86]">
-              U2DEMO
-            </span>
+        <div className="flex items-center justify-between gap-3 px-5 py-6">
+          <div className="flex flex-1 items-center">
+            <img src={logoUrl} alt="U2DEMO" className="h-auto w-full max-w-40" />
           </div>
           <button
             type="button"
             onClick={closeNav}
             aria-label="Close menu"
-            className="cursor-pointer p-1 text-[#5b2d86] md:hidden"
+            className="cursor-pointer p-1 text-brand-purple-light md:hidden"
           >
             <CloseIcon className="h-6 w-6" />
           </button>
         </div>
 
-        <nav className="flex flex-col gap-2 px-4">
+        <nav className="flex flex-col gap-4 px-4">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               onClick={closeNav}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+                `flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
                   isActive
-                    ? 'bg-[#5b2d86] text-white'
-                    : 'text-[#5b2d86]/70 hover:bg-[#5b2d86]/10 hover:text-[#5b2d86]'
+                    ? 'bg-brand-purple-medium text-white'
+                    : 'text-brand-purple-medium/70 hover:bg-brand-purple-medium/10 hover:text-brand-purple-medium'
                 }`
               }
             >
-              <item.icon className="h-5 w-5 shrink-0" />
+              <item.icon className="h-6 w-6 shrink-0" />
               {item.label}
             </NavLink>
           ))}
@@ -131,7 +133,7 @@ export default function AppLayout() {
               closeNav()
               navigate('/login', { replace: true })
             }}
-            className="w-full cursor-pointer rounded-full border-2 border-[#5b2d86] px-4 py-2.5 text-sm font-semibold text-[#5b2d86] transition-colors hover:bg-[#5b2d86]/10"
+            className="w-full cursor-pointer rounded-xl border-2 border-brand-purple-light px-4 py-3 text-sm font-semibold text-brand-purple-light transition-colors hover:bg-brand-purple-light/10"
           >
             Sign out
           </button>
@@ -139,14 +141,14 @@ export default function AppLayout() {
 
         <div
           className="mx-4 my-6 rounded-2xl p-6 text-center shadow-sm"
-          style={{ background: 'linear-gradient(160deg, #7d5aa5, #5080be)' }}
+          style={{ background: 'linear-gradient(to right, #8159a4, #4b8cc6)' }}
         >
           <p className="text-lg font-bold leading-snug text-white">
             Empowering Citizens through Energy Sharing
           </p>
           <button
             type="button"
-            className="mt-4 w-full cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#5b2d86] transition-colors hover:bg-white/90"
+            className="mt-4 w-full cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-purple-light transition-colors hover:bg-white/90"
           >
             Know more
           </button>
@@ -155,22 +157,28 @@ export default function AppLayout() {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="flex items-center gap-3 border-b border-gray-100 bg-white px-4 py-3 md:hidden">
+        <div className="flex items-center gap-3 border-b border-brand-gray-border bg-white px-4 py-3 md:hidden">
           <button
             type="button"
             onClick={() => setIsNavOpen(true)}
             aria-label="Open menu"
-            className="cursor-pointer p-1 text-[#5b2d86]"
+            className="cursor-pointer p-1 text-brand-purple-light"
           >
             <MenuIcon className="h-6 w-6" />
           </button>
-          <span className="text-base font-extrabold tracking-tight text-[#5b2d86]">
-            U2DEMO
-          </span>
+          <img src={logoUrl} alt="U2DEMO" className="h-auto max-w-32 flex-1" />
         </div>
 
         <main className="app-scroll flex flex-1 flex-col overflow-y-auto p-4 sm:p-6 md:p-8">
-          <Outlet />
+          <div
+            key={location.pathname}
+            className="flex min-h-0 flex-1 flex-col"
+            style={{
+              animation: `${slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'} 0.3s ease-out`,
+            }}
+          >
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

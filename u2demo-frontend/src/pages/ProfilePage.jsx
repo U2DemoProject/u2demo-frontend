@@ -31,23 +31,23 @@ function AccountInformation() {
   ]
 
   return (
-    <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-bold text-gray-900">Profile</h2>
+    <section className="rounded-2xl border border-brand-gray-border bg-white p-6 shadow-sm">
+      <h2 className="text-3xl font-bold text-brand-gray-dark">Profile</h2>
 
       <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-6 sm:grid-cols-2">
         <div className="flex flex-col gap-6">
           {leftFields.map((field) => (
             <div key={field.label}>
-              <p className="text-sm text-gray-400">{field.label}</p>
-              <p className="mt-1 text-base font-medium text-gray-900">{field.value}</p>
+              <p className="text-base font-semibold text-brand-gray-medium">{field.label}</p>
+              <p className="mt-1 text-xl font-medium text-brand-gray-dark">{field.value}</p>
             </div>
           ))}
         </div>
         <div className="flex flex-col gap-6">
           {rightFields.map((field) => (
             <div key={field.label}>
-              <p className="text-sm text-gray-400">{field.label}</p>
-              <p className="mt-1 text-base font-medium text-gray-900">{field.value}</p>
+              <p className="text-base font-semibold text-brand-gray-medium">{field.label}</p>
+              <p className="mt-1 text-xl font-medium text-brand-gray-dark">{field.value}</p>
             </div>
           ))}
         </div>
@@ -89,11 +89,11 @@ function ChangePassword() {
   }
 
   const inputClass =
-    'mt-1 block w-full rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#7d5aa5] focus:ring-1 focus:ring-[#7d5aa5]'
+    'mt-1 block w-full rounded-lg border border-brand-gray-dark px-3 py-2 text-sm text-brand-gray-dark outline-none focus:border-brand-purple-light focus:ring-1 focus:ring-brand-purple-light'
 
   return (
-    <section className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-      <h2 className="text-lg font-bold text-gray-900">Change password</h2>
+    <section className="rounded-2xl border border-brand-gray-border bg-white p-6 shadow-sm">
+      <h2 className="text-3xl font-bold text-brand-gray-dark">Change password</h2>
 
       <form
         onSubmit={handleSubmit}
@@ -101,7 +101,7 @@ function ChangePassword() {
         noValidate
       >
         <div className="flex-1">
-          <label htmlFor="currentPassword" className="text-sm font-medium text-gray-700">
+          <label htmlFor="currentPassword" className="text-base font-semibold text-brand-gray-medium">
             Current
           </label>
           <input
@@ -116,7 +116,7 @@ function ChangePassword() {
         </div>
 
         <div className="flex-1">
-          <label htmlFor="newPassword" className="text-sm font-medium text-gray-700">
+          <label htmlFor="newPassword" className="text-base font-semibold text-brand-gray-medium">
             New
           </label>
           <input
@@ -131,7 +131,7 @@ function ChangePassword() {
         </div>
 
         <div className="flex-1">
-          <label htmlFor="confirmPassword" className="text-sm font-medium text-gray-700">
+          <label htmlFor="confirmPassword" className="text-base font-semibold text-brand-gray-medium">
             Confirm
           </label>
           <input
@@ -148,7 +148,7 @@ function ChangePassword() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#5b2d86] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4a2470] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+          className="flex w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-purple-light px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-purple-medium disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
         >
           {isSubmitting ? 'Saving…' : 'Save'}
           <SavePasswordIcon className="h-4 w-4" />

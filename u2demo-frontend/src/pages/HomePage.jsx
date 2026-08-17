@@ -107,55 +107,61 @@ const indicatorsByTab = {
   ],
 }
 
-const chartLabels = Array.from({ length: 13 }, (_, i) => String(i).padStart(2, '0'))
-
-const chartSeriesByTab = {
+// Chart data is generated on the fly for whatever date range is picked (see
+// ChartCard + utils/mockEnergyData.js) — this just defines each tab's profile.
+const chartProfileByTab = {
   individual: {
-    labels: chartLabels,
-    consumption: {
-      label: 'Your Consumption',
-      data: [1000, 2000, 1000, 4700, 3300, 4300, 3100, 4700, 1600, 2000, 1700, 4700, 1600],
-    },
-    production: {
-      label: 'Your Production',
-      data: [2200, 1600, 1300, 700, 1700, 2000, 1300, 1300, 2600, 1900, 2000, 1200, 2700],
-    },
+    scale: 1,
+    seed: 11,
+    consumptionLabel: 'Your Consumption',
+    productionLabel: 'Your Production',
   },
   community: {
-    labels: chartLabels,
-    consumption: {
-      label: 'Community Consumption',
-      data: [3000, 6000, 3000, 14100, 9900, 12900, 9300, 14100, 4800, 3000, 5100, 14100, 4800],
-    },
-    production: {
-      label: 'Community Production',
-      data: [6600, 4800, 3900, 2100, 5100, 6000, 3900, 3900, 7800, 5700, 6000, 3600, 8100],
-    },
+    scale: 3.4,
+    seed: 21,
+    consumptionLabel: 'Community Consumption',
+    productionLabel: 'Community Production',
   },
 }
 
+const tabOrder = ['individual', 'community']
+
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState('individual')
+  const [slideDirection, setSlideDirection] = useState('right')
+
+  function handleTabChange(nextTab) {
+    setSlideDirection(tabOrder.indexOf(nextTab) > tabOrder.indexOf(activeTab) ? 'right' : 'left')
+    setActiveTab(nextTab)
+  }
 
   return (
     <div className="flex h-full min-w-0 flex-col">
-      <EnergyModeSwitcher activeTab={activeTab} onChange={setActiveTab} />
+      <EnergyModeSwitcher activeTab={activeTab} onChange={handleTabChange} />
 
-      <div className="mt-6 min-w-0">
-        <IndicatorCarousel>
-          {indicatorsByTab[activeTab].map((card) => (
-            <IndicatorCard
-              key={card.title}
-              title={card.title}
-              since={card.since}
-              metrics={card.metrics}
-            />
-          ))}
-        </IndicatorCarousel>
-      </div>
+      <div
+        key={activeTab}
+        className="flex min-h-0 min-w-0 flex-1 flex-col"
+        style={{
+          animation: `${slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'} 0.3s ease-out`,
+        }}
+      >
+        <div className="mt-6 min-w-0">
+          <IndicatorCarousel>
+            {indicatorsByTab[activeTab].map((card) => (
+              <IndicatorCard
+                key={card.title}
+                title={card.title}
+                since={card.since}
+                metrics={card.metrics}
+              />
+            ))}
+          </IndicatorCarousel>
+        </div>
 
-      <div className="mt-6 min-h-0 min-w-0 flex-1">
-        <ChartCard title="Consumption and production" series={chartSeriesByTab[activeTab]} />
+        <div className="mt-6 min-h-0 min-w-0 flex-1">
+          <ChartCard title="Consumption and production" profile={chartProfileByTab[activeTab]} />
+        </div>
       </div>
     </div>
   )

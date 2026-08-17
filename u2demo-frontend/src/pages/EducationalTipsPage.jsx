@@ -69,12 +69,12 @@ export default function EducationalTipsPage() {
       {tips.map((tip) => (
         <div
           key={tip.title}
-          className="flex flex-col items-start gap-4 rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:gap-8 sm:p-8"
+          className="flex flex-col items-start gap-4 rounded-2xl border border-brand-gray-border bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:gap-8 sm:p-8"
         >
           <TipIllustration variant={tip.variant} />
           <div>
-            <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">{tip.title}</h3>
-            <p className="mt-2 text-base text-gray-500 sm:text-lg">{tip.description}</p>
+            <h3 className="text-2xl font-bold text-brand-gray-dark sm:text-3xl">{tip.title}</h3>
+            <p className="mt-4 text-base text-brand-gray-dark sm:text-lg">{tip.description}</p>
           </div>
         </div>
       ))}

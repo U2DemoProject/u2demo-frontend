@@ -5,8 +5,30 @@ export default function IndicatorCarousel({ children }) {
   const scrollRef = useRef(null)
   const itemRefs = useRef([])
   const [activeIndex, setActiveIndex] = useState(0)
+  const drag = useRef({ active: false, startX: 0, startScrollLeft: 0 })
 
   const items = Children.toArray(children)
+
+  function handlePointerDown(event) {
+    if (event.pointerType !== 'mouse') return
+    const container = scrollRef.current
+    if (!container) return
+    drag.current = { active: true, startX: event.clientX, startScrollLeft: container.scrollLeft }
+    container.setPointerCapture(event.pointerId)
+  }
+
+  function handlePointerMove(event) {
+    if (!drag.current.active) return
+    const container = scrollRef.current
+    if (!container) return
+    container.scrollLeft = drag.current.startScrollLeft - (event.clientX - drag.current.startX)
+  }
+
+  function endDrag(event) {
+    if (!drag.current.active) return
+    drag.current.active = false
+    scrollRef.current?.releasePointerCapture(event.pointerId)
+  }
 
   useEffect(() => {
     const container = scrollRef.current
@@ -50,7 +72,12 @@ export default function IndicatorCarousel({ children }) {
       <div className="relative min-w-0">
         <div
           ref={scrollRef}
-          className="flex min-w-0 snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth py-1 scrollbar-none"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onPointerLeave={endDrag}
+          className="flex min-w-0 cursor-grab snap-x snap-mandatory gap-8 overflow-x-auto scroll-smooth py-1 scrollbar-none active:cursor-grabbing active:snap-none active:scroll-auto"
         >
           {items.map((child, index) => (
             <div
@@ -69,7 +96,7 @@ export default function IndicatorCarousel({ children }) {
           type="button"
           aria-label="Scroll left"
           onClick={() => scrollBy(-280)}
-          className="absolute top-1/2 left-0 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-gray-400 shadow-md transition-colors hover:bg-gray-50 sm:flex"
+          className="absolute top-1/2 left-0 hidden h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-gray-border bg-white text-brand-purple-light shadow-md transition-colors hover:bg-brand-gray-lighter sm:flex"
         >
           <ArrowLeftIcon className="h-5 w-5" />
         </button>
@@ -78,7 +105,7 @@ export default function IndicatorCarousel({ children }) {
           type="button"
           aria-label="Scroll right"
           onClick={() => scrollBy(280)}
-          className="absolute top-1/2 right-0 hidden h-11 w-11 -translate-y-1/2 translate-x-1/2 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-gray-400 shadow-md transition-colors hover:bg-gray-50 sm:flex"
+          className="absolute top-1/2 right-0 hidden h-11 w-11 -translate-y-1/2 translate-x-1/2 cursor-pointer items-center justify-center rounded-full border border-brand-gray-border bg-white text-brand-purple-light shadow-md transition-colors hover:bg-brand-gray-lighter sm:flex"
         >
           <ArrowRightIcon className="h-5 w-5" />
         </button>
@@ -93,8 +120,8 @@ export default function IndicatorCarousel({ children }) {
             onClick={() => scrollToIndex(index)}
             className={`h-2 w-2 cursor-pointer rounded-full transition-colors ${
               index === activeIndex
-                ? 'bg-[#5b2d86]'
-                : 'border border-gray-300 hover:border-gray-400'
+                ? 'bg-brand-purple-medium'
+                : 'border border-brand-gray-border hover:border-brand-gray-medium'
             }`}
           />
         ))}

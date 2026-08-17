@@ -1,9 +1,17 @@
 import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { login } from '../api/auth.js'
+import AuthLayout from '../layouts/AuthLayout.jsx'
+import { EyeIcon, EyeOffIcon } from '../components/icons.jsx'
+
+const inputClass =
+  'mt-1 block w-full rounded-lg border border-brand-gray-dark px-3 py-2.5 text-sm text-brand-gray-dark outline-none focus:border-brand-purple-light focus:ring-1 focus:ring-brand-purple-light'
 
 export default function LoginPage() {
+  const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [error, setError] = useState(null)
 
@@ -13,6 +21,7 @@ export default function LoginPage() {
     setIsSubmitting(true)
     try {
       await login({ email, password })
+      navigate('/home', { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -21,67 +30,72 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 px-4">
-      <div className="w-full max-w-sm rounded-xl border border-gray-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-semibold text-gray-900">Sign in</h1>
-        <p className="mt-1 text-sm text-gray-500">
-          Enter your credentials to access your account.
-        </p>
+    <AuthLayout>
+      <h1 className="text-center text-3xl font-bold text-brand-gray-dark">Login</h1>
 
-        <form className="mt-6 space-y-4" onSubmit={handleSubmit} noValidate>
-          <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Email
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#7d5aa5] focus:ring-1 focus:ring-[#7d5aa5]"
-            />
-          </div>
+      <form className="mt-8 space-y-6" onSubmit={handleSubmit} noValidate>
+        <div>
+          <label htmlFor="email" className="text-sm font-semibold text-brand-gray-medium">
+            Email
+          </label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className={inputClass}
+          />
+        </div>
 
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-gray-700"
-            >
-              Password
-            </label>
+        <div>
+          <label htmlFor="password" className="text-sm font-semibold text-brand-gray-medium">
+            Password
+          </label>
+          <div className="relative">
             <input
               id="password"
               name="password"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              className="mt-1 block w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 outline-none focus:border-[#7d5aa5] focus:ring-1 focus:ring-[#7d5aa5]"
+              className={`${inputClass} pr-10`}
             />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-brand-gray-medium hover:text-brand-gray-dark"
+            >
+              {showPassword ? <EyeOffIcon className="h-4.5 w-4.5" /> : <EyeIcon className="h-4.5 w-4.5" />}
+            </button>
           </div>
+        </div>
 
-          {error && (
-            <p role="alert" className="text-sm text-red-600">
-              {error}
-            </p>
-          )}
+        {error && (
+          <p role="alert" className="text-sm text-red-600">
+            {error}
+          </p>
+        )}
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full cursor-pointer rounded-md bg-[#5b2d86] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4a2470] disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {isSubmitting ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
-      </div>
-    </div>
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full cursor-pointer rounded-full bg-brand-purple-light px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-purple-medium disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {isSubmitting ? 'Logging in…' : 'Login'}
+        </button>
+
+        <p className="text-center">
+          <Link to="/forgot-password" className="text-sm font-semibold text-brand-purple-light hover:underline">
+            Forgot your password?
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
   )
 }
