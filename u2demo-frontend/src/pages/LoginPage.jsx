@@ -20,8 +20,8 @@ export default function LoginPage() {
     setError(null)
     setIsSubmitting(true)
     try {
-      await login({ email, password })
-      navigate('/home', { replace: true })
+      const user = await login({ email, password })
+      navigate(user.role === 'manager' ? '/overview' : '/home', { replace: true })
     } catch (err) {
       setError(err.message)
     } finally {

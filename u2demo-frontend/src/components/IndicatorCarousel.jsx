@@ -85,7 +85,7 @@ export default function IndicatorCarousel({ children }) {
               ref={(el) => {
                 itemRefs.current[index] = el
               }}
-              className="min-w-72 flex-1 snap-start"
+              className="w-[85%] shrink-0 snap-start sm:w-auto sm:min-w-72 sm:flex-1"
             >
               {child}
             </div>

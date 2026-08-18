@@ -27,6 +27,9 @@ ChartJS.register(
   Legend,
   annotationPlugin,
 )
+// Chart.js draws text on a <canvas>, so it doesn't inherit the page's CSS
+// font — it falls back to its own default (Helvetica/Arial) unless told otherwise.
+ChartJS.defaults.font.family = "'Poppins', ui-sans-serif, system-ui, sans-serif"
 
 export default function ChartCard({ title, profile }) {
   const [visible, setVisible] = useState({ consumption: true, production: true })
@@ -200,7 +203,7 @@ export default function ChartCard({ title, profile }) {
   }
 
   return (
-    <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-2xl border border-brand-gray-border bg-white p-6 shadow-sm">
+    <div className="mb-6 flex min-h-128 min-w-0 flex-col overflow-hidden rounded-2xl border border-brand-gray-border bg-white p-6 shadow-sm">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <h3 className="text-2xl font-bold text-brand-gray-dark">{title}</h3>
         <div className="flex items-center gap-3">

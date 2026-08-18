@@ -136,7 +136,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex h-full min-w-0 flex-col">
+    <div className="flex min-w-0 flex-col">
       <EnergyModeSwitcher activeTab={activeTab} onChange={handleTabChange} />
 
       <div

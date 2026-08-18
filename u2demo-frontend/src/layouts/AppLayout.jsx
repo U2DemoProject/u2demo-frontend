@@ -1,23 +1,30 @@
 import { useRef, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { getCurrentUser, logout } from '../api/auth.js'
 import logoUrl from '../assets/logo.svg'
 import {
   CloseIcon,
   DocumentIcon,
+  GearIcon,
   GridIcon,
   MenuIcon,
   TrendUpIcon,
   UserIcon,
 } from '../components/icons.jsx'
 
-const navItems = [
+const participantNavItems = [
   { to: '/home', label: 'Dashboard', icon: GridIcon },
   { to: '/educational-tips', label: 'Education Tips', icon: TrendUpIcon },
   { to: '/invoices', label: 'Invoices', icon: DocumentIcon },
   { to: '/profile', label: 'Profile', icon: UserIcon },
 ]
 
-const navOrder = navItems.map((item) => item.to)
+const managerNavItems = [
+  { to: '/overview', label: 'Overview', icon: GridIcon },
+  { to: '/participants', label: 'Participants', icon: UserIcon },
+  { to: '/documents', label: 'Documents', icon: DocumentIcon },
+  { to: '/configuration', label: 'Profile', icon: GearIcon },
+]
 
 function PromoIllustration() {
   return (
@@ -70,6 +77,10 @@ export default function AppLayout() {
     setIsNavOpen(false)
   }
 
+  const isManager = getCurrentUser()?.role === 'manager'
+  const navItems = isManager ? managerNavItems : participantNavItems
+  const navOrder = navItems.map((item) => item.to)
+
   const prevPathRef = useRef(location.pathname)
   const prevPath = prevPathRef.current
   prevPathRef.current = location.pathname
@@ -115,7 +126,7 @@ export default function AppLayout() {
               className={({ isActive }) =>
                 `flex items-center gap-3 rounded-xl px-4 py-3.5 text-base font-semibold transition-colors ${
                   isActive
-                    ? 'bg-brand-purple-medium text-white'
+                    ? 'bg-brand-purple-dark text-white'
                     : 'text-brand-purple-medium/70 hover:bg-brand-purple-medium/10 hover:text-brand-purple-medium'
                 }`
               }
@@ -126,11 +137,12 @@ export default function AppLayout() {
           ))}
         </nav>
 
-        <div className="mt-auto px-4 pt-6">
+        <div className="mt-auto px-4 pt-6 pb-4">
           <button
             type="button"
             onClick={() => {
               closeNav()
+              logout()
               navigate('/login', { replace: true })
             }}
             className="w-full cursor-pointer rounded-xl border-2 border-brand-purple-light px-4 py-3 text-sm font-semibold text-brand-purple-light transition-colors hover:bg-brand-purple-light/10"
@@ -139,21 +151,23 @@ export default function AppLayout() {
           </button>
         </div>
 
-        <div
-          className="mx-4 my-6 rounded-2xl p-6 text-center shadow-sm"
-          style={{ background: 'linear-gradient(to right, #8159a4, #4b8cc6)' }}
-        >
-          <p className="text-lg font-bold leading-snug text-white">
-            Empowering Citizens through Energy Sharing
-          </p>
-          <button
-            type="button"
-            className="mt-4 w-full cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-purple-light transition-colors hover:bg-white/90"
+        {!isManager && (
+          <div
+            className="mx-4 my-6 rounded-2xl p-6 text-center shadow-sm"
+            style={{ background: 'linear-gradient(to right, #8159a4, #4b8cc6)' }}
           >
-            Know more
-          </button>
-          <PromoIllustration />
-        </div>
+            <p className="text-lg font-bold leading-snug text-white">
+              Empowering Citizens through Energy Sharing
+            </p>
+            <button
+              type="button"
+              className="mt-4 w-full cursor-pointer rounded-full bg-white px-4 py-2 text-sm font-semibold text-brand-purple-light transition-colors hover:bg-white/90"
+            >
+              Know more
+            </button>
+            <PromoIllustration />
+          </div>
+        )}
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -172,7 +186,7 @@ export default function AppLayout() {
         <main className="app-scroll flex flex-1 flex-col overflow-y-auto p-4 sm:p-6 md:p-8">
           <div
             key={location.pathname}
-            className="flex min-h-0 flex-1 flex-col"
+            className="flex flex-col"
             style={{
               animation: `${slideDirection === 'right' ? 'slide-in-right' : 'slide-in-left'} 0.3s ease-out`,
             }}
